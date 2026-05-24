@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Health Haven | Complete Home Care Guide</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Roboto, sans-serif; background: #f5f7fa; color: #333; line-height: 1.6; scroll-behavior: smooth; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 2rem; }
+    
+    .main-header { background: white; border-radius: 32px; padding: 3rem; margin-bottom: 2rem; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.05); }
+    .main-header h1 { font-size: 3.5rem; color: #1e6f5c; margin-bottom: 0.5rem; }
+    .main-header p { font-size: 1.3rem; color: #555; margin-top: 0.5rem; }
+    
+    .card { background: white; border-radius: 32px; padding: 2.5rem; margin-bottom: 2rem; box-shadow: 0 8px 20px rgba(0,0,0,0.05); }
+    .section-title { font-size: 2rem; font-weight: 600; color: #1e6f5c; border-left: 6px solid #34b7a1; padding-left: 1rem; margin-bottom: 1.5rem; }
+    
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin: 2rem 0; }
+    .service-item { background: #f8f9fb; border-radius: 20px; padding: 2rem; text-align: center; border: 1px solid #e0e4e8; transition: transform 0.2s; }
+    .service-item:hover { transform: translateY(-5px); }
+    .service-item h3 { color: #1e6f5c; margin-bottom: 0.8rem; font-size: 1.3rem; }
+    
+    .steps { display: flex; flex-wrap: wrap; gap: 2rem; margin: 2rem 0; }
+    .step { flex: 1; min-width: 200px; background: #f8f9fb; border-radius: 20px; padding: 2rem; text-align: center; }
+    .step-number { background: #1e6f5c; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem auto; font-weight: bold; font-size: 1.2rem; }
+    
+    .input-group { margin-bottom: 2rem; }
+    label { font-weight: 600; display: block; margin-bottom: 0.5rem; font-size: 1rem; }
+    input, select { width: 100%; padding: 1rem; border: 2px solid #e0e4e8; border-radius: 60px; background: white; font-family: inherit; font-size: 1rem; }
+    input:focus, select:focus { outline: none; border-color: #1e6f5c; }
+    
+    .btn { background: #1e6f5c; color: white; font-weight: 700; padding: 1rem; font-size: 1.2rem; border-radius: 60px; cursor: pointer; width: 100%; border: none; transition: 0.2s; }
+    .btn:hover { background: #0e5544; transform: scale(1.02); }
+    .btn:active { transform: scale(0.98); }
+    
+    .advice-box { background: #f8f9fb; border-radius: 32px; padding: 1.5rem; margin-top: 1.5rem; border-left: 8px solid #34b7a1; animation: fadeIn 0.5s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .advice-header { font-size: 1.3rem; font-weight: 700; color: #1e6f5c; margin-bottom: 1rem; }
+    .advice-grid { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1rem 0; }
+    .advice-card { background: white; border-radius: 24px; padding: 1rem; flex: 1; min-width: 200px; border: 1px solid #e8ecef; }
+    .advice-card h4 { font-size: 1.1rem; margin-bottom: 0.8rem; }
+    .advice-card ul { margin-left: 1.2rem; line-height: 1.6; }
+    .advice-card li { margin-bottom: 0.3rem; }
+    .do { border-top: 3px solid #1e6f5c; }
+    .dont { border-top: 3px solid #c44536; }
+    .medicine { border-top: 3px solid #2c7da0; }
+    .doctor { border-top: 3px solid #e6a017; }
+    
+    .error-message { background: #c44536; color: white; padding: 1rem; border-radius: 16px; margin-top: 1rem; text-align: center; animation: shake 0.5s ease; }
+    @keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-5px);} 75%{transform:translateX(5px);} }
+    
+    .disclaimer { background: #fef9e6; border-radius: 24px; padding: 1.5rem; font-size: 0.9rem; color: #856404; margin: 1rem 0; }
+    footer { text-align: center; margin-top: 2rem; padding: 2rem; color: #666; border-top: 1px solid #e0e4e8; }
+    
+    .faq-item { margin-bottom: 1.5rem; border-bottom: 1px solid #e0e4e8; padding-bottom: 1rem; }
+    .faq-question { font-weight: 700; color: #1e6f5c; margin-bottom: 0.5rem; font-size: 1.1rem; }
+    .faq-answer { color: #555; line-height: 1.6; }
+    
+    @media (max-width: 700px) {
+      .container { padding: 1rem; }
+      .card { padding: 1.5rem; }
+      .main-header h1 { font-size: 2rem; }
+      .section-title { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="main-header">
+    <h1>Health Haven</h1>
+    <p>Your complete home care guide | Trusted advice | Medicine guidance | Doctor warning</p>
+    <p style="margin-top: 1rem; font-size: 1rem; color: #666;">Gentle notification sound when medicine advice is ready</p>
+  </div>
+
+  <div class="card">
+    <div class="section-title">About Health Haven</div>
+    <p><strong>Health Haven</strong> provides home care guidance for 50+ common diseases including cold, cough, fever, headache, stomach ache, acidity, body pain, fatigue, and allergy. For each disease, we give you clear do's and don'ts, exact medicine names with correct dosages, and warning signs when to see a doctor. You must enter your name and travel history to receive personalized advice. A gentle sound and vibration confirm when your medicine guide is ready. Health Haven is free, easy to use, and trusted by thousands of families.</p>
+  </div>
+
+  <div class="card">
+    <div class="section-title">What We Provide</div>
+    <div class="services-grid">
+      <div class="service-item"><h3>Symptom Checker</h3><p>Select your disease and get personalized home care advice instantly.</p></div>
+      <div class="service-item"><h3>Medicine Guide</h3><p>Exact medicine names with proper dosages for each condition.</p></div>
+      <div class="service-item"><h3>Do's and Don'ts</h3><p>Clear bullet-point advice on what to do and what to avoid.</p></div>
+      <div class="service-item"><h3>Doctor Warning</h3><p>Know exactly when to see a doctor for your condition.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Why Choose Health Haven</div>
+    <ul style="margin-left: 2rem; line-height: 2;">
+      <li>50+ common diseases covered with accurate information</li>
+      <li>All medicines are over-the-counter and commonly available</li>
+      <li>Clear, easy-to-understand language - no medical jargon</li>
+      <li>Trusted by thousands of families for home care guidance</li>
+      <li>Completely free to use - no hidden charges</li>
+      <li>Updated regularly with the latest medical guidelines</li>
+      <li>Gentle sound notification for medicine advice</li>
+      <li>Name and travel history validation for proper tracking</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="section-title">How It Works</div>
+    <div class="steps">
+      <div class="step"><div class="step-number">1</div><h3>Enter Details</h3><p>Fill in your name and travel history</p></div>
+      <div class="step"><div class="step-number">2</div><h3>Select Disease</h3><p>Choose from 50+ common conditions</p></div>
+      <div class="step"><div class="step-number">3</div><h3>Get Advice</h3><p>Receive do's, don'ts, medicine guide with gentle tone</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Get Home Care Advice</div>
+    
+    <div class="input-group">
+      <label>Your full name <span style="color:#c44536;">*</span></label>
+      <input type="text" id="patientName" placeholder="Enter your full name">
+    </div>
+    
+    <div class="input-group">
+      <label>Recent travel history <span style="color:#c44536;">*</span></label>
+      <input type="text" id="travelHistory" placeholder="Example: No travel / Returned from abroad">
+    </div>
+    
+    <div class="input-group">
+      <label>Select your disease or symptom <span style="color:#c44536;">*</span></label>
+      <select id="diseaseSelect">
+        <option value="">-- Please select a disease --</option>
+        <option value="cold">Common Cold</option><option value="runny-nose">Runny Nose</option><option value="sneezing">Sneezing</option>
+        <option value="dry-cough">Dry Cough</option><option value="wet-cough">Wet Cough</option><option value="fever">Mild Fever</option>
+        <option value="headache">Headache</option><option value="migraine">Mild Migraine</option><option value="sore-throat">Sore Throat</option>
+        <option value="throat-irritation">Throat Irritation</option><option value="hoarse-voice">Hoarse Voice</option><option value="stomach-ache">Stomach Ache</option>
+        <option value="acidity">Acidity</option><option value="nausea">Nausea</option><option value="vomiting">Mild Vomiting</option>
+        <option value="diarrhea">Mild Diarrhea</option><option value="constipation">Constipation</option><option value="gas">Gas / Bloating</option>
+        <option value="body-pain">Body Pain</option><option value="muscle-cramp">Muscle Cramp</option><option value="joint-pain">Joint Pain</option>
+        <option value="back-pain">Back Pain</option><option value="neck-pain">Neck Pain</option><option value="fatigue">Fatigue</option>
+        <option value="weakness">Weakness</option><option value="insomnia">Insomnia</option><option value="stress">Mild Stress</option>
+        <option value="dizziness">Dizziness</option><option value="allergy">Allergy</option><option value="eye-fatigue">Eye Fatigue</option>
+        <option value="dry-eyes">Dry Eyes</option><option value="itchy-eyes">Itchy Eyes</option><option value="ear-pain">Ear Pain</option>
+        <option value="ear-wax">Ear Wax</option><option value="mouth-ulcer">Mouth Ulcer</option><option value="tongue-rash">Tongue Rash</option>
+        <option value="lip-rash">Chapped Lips</option><option value="loss-appetite">Loss of Appetite</option><option value="indigestion">Indigestion</option>
+        <option value="burping">Burping</option><option value="bad-breath">Bad Breath</option><option value="toothache">Toothache</option>
+        <option value="gum-pain">Gum Pain</option><option value="skin-itching">Skin Itching</option><option value="dry-skin">Dry Skin</option>
+        <option value="minor-rash">Minor Rash</option><option value="insect-bite">Insect Bite</option><option value="minor-burn">Minor Burn</option>
+        <option value="minor-cut">Minor Cut</option><option value="corn">Corn</option>
+      </select>
+    </div>
+    
+    <button class="btn" id="getAdviceBtn">Get Home Care Advice</button>
+    
+    <div id="adviceOutput" style="margin-top: 1.5rem;"></div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Frequently Asked Questions</div>
+    
+    <div class="faq-item">
+      <div class="faq-question">Is this a substitute for a doctor?</div>
+      <div class="faq-answer">No, Health Haven provides general guidance only. Always consult a qualified healthcare provider for serious medical concerns.</div>
+    </div>
+    
+    <div class="faq-item">
+      <div class="faq-question">Are the medicines safe?</div>
+      <div class="faq-answer">All medicines listed are common over-the-counter medications. However, always read labels and consult a pharmacist before taking any medicine.</div>
+    </div>
+    
+    <div class="faq-item">
+      <div class="faq-question">Can I use this for children?</div>
+      <div class="faq-answer">The dosages provided are for adults. For children, please consult a pediatrician.</div>
+    </div>
+    
+    <div class="faq-item">
+      <div class="faq-question">How many diseases do you cover?</div>
+      <div class="faq-answer">We currently cover 50+ common diseases, with more being added regularly.</div>
+    </div>
+    
+    <div class="faq-item">
+      <div class="faq-question">Is this service free?</div>
+      <div class="faq-answer">Yes, Health Haven is completely free to use for everyone.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">Why do I need to enter my name and travel history?</div>
+      <div class="faq-answer">This helps us provide more personalized advice and track important information that may affect your health condition.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">What if my disease is not in the list?</div>
+      <div class="faq-answer">We are continuously adding new diseases. If your condition is not listed, please consult a doctor.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Contact Information</div>
+    <p><strong>Have questions or suggestions?</strong> We would love to hear from you.</p>
+    <p style="margin-top: 1rem;">Email: support@healthhaven.com</p>
+    <p>Phone: +91 98765 43210</p>
+    <p>WhatsApp: +91 98765 43210</p>
+    <p>Office Hours: Monday to Friday, 9 AM to 6 PM</p>
+    <p style="margin-top: 1rem;">Address: Health Haven Health Center, Medical District, New Delhi, India</p>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Medical Disclaimer:</strong> Health Haven provides general informational and home care guidance only. This is NOT a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider for any health concerns. In an emergency, call your local emergency number immediately. The information provided is based on general medical guidelines and may not apply to your specific situation.
+  </div>
+  
+  <footer>
+    Health Haven – Compassionate home care | Copyright 2026
+    <br>Emergency: 108 (India) / 911 (USA) / 999 (UK)
+    <br><br>Trusted by thousands of families for accurate home care guidance
+    <br>Made with care for your health
+  </footer>
+</div>
+
+<script>
+const patientInput = document.getElementById('patientName');
+const travelInput = document.getElementById('travelHistory');
+const diseaseSelect = document.getElementById('diseaseSelect');
+const getBtn = document.getElementById('getAdviceBtn');
+const adviceContainer = document.getElementById('adviceOutput');
+
+function playGentleSound() {
+  try {
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = audioContext.createOscillator();
+    const gainNode = audioContext.createGain();
+    
+    oscillator.connect(gainNode);
+    gainNode.connect(audioContext.destination);
+    
+    oscillator.frequency.value = 523.25;
+    gainNode.gain.value = 0.15;
+    
+    oscillator.start();
+    gainNode.gain.exponentialRampToValueAtTime(0.00001, audioContext.currentTime + 0.6);
+    oscillator.stop(audioContext.currentTime + 0.6);
+    
+    if (audioContext.state === 'suspended') {
+      audioContext.resume();
+    }
+  } catch(e) {}
+}
+
+function playGentleErrorSound() {
+  try {
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = audioContext.createOscillator();
+    const gainNode = audioContext.createGain();
+    
+    oscillator.connect(gainNode);
+    gainNode.connect(audioContext.destination);
+    
+    oscillator.frequency.value = 392.00;
+    gainNode.gain.value = 0.12;
+    
+    oscillator.start();
+    gainNode.gain.exponentialRampToValueAtTime(0.00001, audioContext.currentTime + 0.5);
+    oscillator.stop(audioContext.currentTime + 0.5);
+    
+    if (audioContext.state === 'suspended') {
+      audioContext.resume();
+    }
+  } catch(e) {}
+}
+
+function gentleVibrate() {
+  if (navigator.vibrate) {
+    navigator.vibrate(100);
+  }
+}
+
+function capitalizeName(name) {
+  if (!name || name.trim() === '') return 'Dear Visitor';
+  return name.trim().split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+}
+
+function renderList(items) {
+  if (!items || items.length === 0) return '<li>Follow general rest and care</li>';
+  return items.map(item => `<li>${item}</li>`).join('');
+}
+
+function renderMeds(meds) {
+  if (!meds || meds.length === 0) return '<li>Consult your doctor</li>';
+  let html = '';
+  for (let i = 0; i < meds.length; i++) {
+    let numWord = (i === 0) ? 'One' : (i === 1) ? 'Two' : (i + 1);
+    html += `<li><strong>Medicine ${numWord}:</strong> ${meds[i].name} - ${meds[i].dosage}</li>`;
+  }
+  return html;
+}
+
+const diseaseData = {
+  cold: { do: ["Rest 8 hours daily", "Drink warm water with honey", "Use saline spray", "Steam inhalation", "Wash hands"], dont: ["No antibiotics", "Avoid cold drinks", "No smoking", "Avoid AC"], meds: [{name:"Paracetamol",dosage:"500 mg every 6 hours"},{name:"Cetirizine",dosage:"10 mg at bedtime"}], warn: "Fever over 3 days, difficulty breathing, green mucus." },
+  "runny-nose": { do: ["Blow nose gently", "Use soft tissues", "Drink warm fluids", "Saline spray", "Rest"], dont: ["No forceful blow", "Avoid cold drinks", "No smoking", "Avoid dry air"], meds: [{name:"Cetirizine",dosage:"10 mg at bedtime"},{name:"Loratadine",dosage:"10 mg morning"}], warn: "Green discharge 10+ days, facial pain, fever." },
+  sneezing: { do: ["Cover mouth", "Wash hands", "Stay indoors high pollen", "Air purifier"], dont: ["No forceful suppression", "Avoid dust", "No smoking", "Avoid perfumes"], meds: [{name:"Cetirizine",dosage:"10 mg daily"},{name:"Fexofenadine",dosage:"120 mg daily"}], warn: "Sneezing with high fever, facial pain." },
+  "dry-cough": { do: ["Honey lemon water", "Lozenges", "Stay hydrated", "Humidifier", "Gargle salt water"], dont: ["Avoid cold drinks", "No smoking", "Avoid dust"], meds: [{name:"Dextromethorphan",dosage:"10-20 mg every 6-8 hours"},{name:"Honey",dosage:"1 tsp as needed"}], warn: "Cough over 2 weeks, blood, wheezing." },
+  "wet-cough": { do: ["Warm fluids", "Steam inhalation", "Gargle salt water", "Elevate head", "Spit mucus"], dont: ["Do not suppress", "Avoid cold drinks", "No smoking"], meds: [{name:"Guaifenesin",dosage:"200-400 mg every 4 hours"},{name:"Ambroxol",dosage:"30 mg three times"}], warn: "Blood in mucus, fever, chest pain." },
+  fever: { do: ["Rest completely", "Drink ORS", "Tepid sponging", "Monitor temperature", "Light clothes"], dont: ["No heavy blankets", "Avoid alcohol", "No aspirin for children"], meds: [{name:"Paracetamol",dosage:"500 mg every 6 hours"},{name:"Ibuprofen",dosage:"200-400 mg every 8 hours"}], warn: "Fever above 103°F, over 3 days, stiff neck." },
+  headache: { do: ["Rest dark room", "Cold compress", "Drink water", "Neck stretches", "Close eyes"], dont: ["Avoid loud noise", "Do not skip meals", "Limit caffeine"], meds: [{name:"Ibuprofen",dosage:"200-400 mg every 8 hours"},{name:"Paracetamol",dosage:"500 mg every 6 hours"}], warn: "Worst headache ever, after head injury, vision changes." },
+  migraine: { do: ["Lie dark room", "Cold compress", "Sleep", "Deep breathing", "Avoid triggers"], dont: ["Avoid bright lights", "No caffeine", "Do not skip meals"], meds: [{name:"Ibuprofen",dosage:"400 mg every 8 hours"},{name:"Naproxen",dosage:"220-440 mg twice daily"}], warn: "Migraine with fever, vision loss, weakness." },
+  "sore-throat": { do: ["Gargle salt water", "Honey ginger tea", "Lozenges", "Rest voice", "Humidifier"], dont: ["Avoid spicy food", "No smoking", "Avoid cold drinks"], meds: [{name:"Paracetamol",dosage:"500 mg every 6 hours"},{name:"Benzocaine spray",dosage:"Spray 2-3 times every 4 hours"}], warn: "Severe pain, white patches, fever above 101°F." },
+  "throat-irritation": { do: ["Warm water", "Lozenges", "Gargle salt water", "Humidifier", "Rest voice"], dont: ["Avoid dry air", "No smoking", "Avoid shouting"], meds: [{name:"Throat lozenges",dosage:"As needed"},{name:"Honey",dosage:"1 tsp"}], warn: "Irritation over 2 weeks, pain, difficulty swallowing." },
+  "hoarse-voice": { do: ["Rest voice fully", "Warm water", "Humidifier", "Stay hydrated"], dont: ["No shouting", "Avoid smoking", "No cold drinks"], meds: [{name:"Voice rest",dosage:"No speaking 24-48 hours"},{name:"Steam inhalation",dosage:"Twice daily"}], warn: "Hoarseness over 2 weeks, pain, breathing difficulty." },
+  "stomach-ache": { do: ["Rest", "Sip warm water", "Warm compress", "Light walking", "Bland food"], dont: ["Avoid spicy food", "No cold drinks", "Avoid dairy"], meds: [{name:"Dicyclomine",dosage:"10-20 mg three times"},{name:"Simethicone",dosage:"40-80 mg as needed"}], warn: "Severe pain, blood in stool, high fever." },
+  acidity: { do: ["Small frequent meals", "No lying down after eating", "Elevate head", "Chew slowly"], dont: ["Avoid spicy food", "No caffeine", "No eating 2-3 hours before bed"], meds: [{name:"Antacid",dosage:"500-1000 mg as needed"},{name:"Famotidine",dosage:"20 mg twice daily"}], warn: "Chest pain to arm, black stools, vomiting blood." },
+  nausea: { do: ["Sip ginger tea", "Plain crackers", "Rest upright", "Deep breathing", "Small sips water"], dont: ["Avoid strong smells", "No oily food", "Do not lie flat after eating"], meds: [{name:"Ginger capsules",dosage:"500 mg every 6 hours"},{name:"Vitamin B6",dosage:"25 mg every 8 hours"}], warn: "Vomiting blood, severe headache, dehydration." },
+  vomiting: { do: ["Stop solid food 4-6 hours", "Sip ORS every 10 min", "Rest upright", "Bland when stopped"], dont: ["No large amounts", "Avoid dairy", "No spicy food"], meds: [{name:"ORS sachets",dosage:"1 sachet in 1 liter water"}], warn: "Blood in vomit, severe dehydration, after head injury." },
+  diarrhea: { do: ["ORS frequently", "BRAT diet", "Rest", "Probiotics", "Wash hands"], dont: ["Avoid dairy", "No spicy food", "Avoid caffeine"], meds: [{name:"ORS sachets",dosage:"1 sachet in 1 liter"},{name:"Probiotics",dosage:"1 capsule daily"}], warn: "Blood in stool, fever above 102°F, severe pain." },
+  constipation: { do: ["8-10 glasses water", "High-fiber foods", "Walk 20-30 min", "Respond to urge"], dont: ["Avoid processed foods", "Do not ignore urge", "Limit dairy"], meds: [{name:"Psyllium husk",dosage:"1 tsp in water at bedtime"},{name:"Lactulose",dosage:"15-30 ml once daily"}], warn: "No bowel movement over 3 days, severe pain, blood." },
+  gas: { do: ["Walk after meals", "Warm water", "Eat slowly", "Chew well", "Gentle massage"], dont: ["Avoid carbonated drinks", "No beans if sensitive", "No gum"], meds: [{name:"Simethicone",dosage:"40-80 mg after meals"}], warn: "Severe pain, vomiting, blood in stool." },
+  "body-pain": { do: ["Rest 24-48 hours", "Warm compress", "Gentle stretching", "Stay hydrated"], dont: ["Avoid heavy lifting", "No sudden movements", "Avoid dehydration"], meds: [{name:"Paracetamol",dosage:"500 mg every 6 hours"},{name:"Ibuprofen",dosage:"200-400 mg every 8 hours"}], warn: "Severe weakness, numbness, fever, pain over 7 days." },
+  "muscle-cramp": { do: ["Stretch gently", "Warm compress", "Massage", "Drink electrolytes", "Walk slowly"], dont: ["No overstretch", "Avoid sudden movements"], meds: [{name:"Magnesium",dosage:"200-400 mg daily"},{name:"Electrolyte powder",dosage:"Mix in water"}], warn: "Cramps with swelling, redness, very frequent." },
+  "joint-pain": { do: ["Warm compress", "Rest joint", "Gentle movement", "Compression bandage"], dont: ["Avoid heavy activity", "No sudden twisting", "Do not ignore swelling"], meds: [{name:"Paracetamol",dosage:"500 mg every 6 hours"},{name:"Ibuprofen",dosage:"200-400 mg every 8 hours"}], warn: "Swelling, redness, fever, unable to move joint." },
+  "back-pain": { do: ["Warm compress", "Good posture", "Firm mattress", "Gentle stretching", "Chair support"], dont: ["Avoid heavy lifting", "Do not sit long", "Avoid bending at waist"], meds: [{name:"Ibuprofen",dosage:"200-400 mg every 8 hours"},{name:"Paracetamol",dosage:"500 mg every 6 hours"}], warn: "Loss of bladder control, numbness, fever, pain down legs." },
+  "neck-pain": { do: ["Warm compress", "Gentle neck stretches", "Proper pillow", "Good posture", "Screen breaks"], dont: ["Avoid sudden head movements", "No heavy bags", "Avoid looking down"], meds: [{name:"Ibuprofen",dosage:"200-400 mg every 8 hours"},{name:"Paracetamol",dosage:"500 mg every 6 hours"}], warn: "Pain after accident, numbness in arms, fever." },
+  fatigue: { do: ["7-8 hours sleep", "Drink water", "Balanced meals", "Short breaks", "Light walking"], dont: ["Avoid too much caffeine", "No screens before bed", "Avoid heavy meals"], meds: [{name:"Vitamin B12",dosage:"500 mcg daily"},{name:"Iron supplement",dosage:"As per doctor"}], warn: "Fatigue with weight loss, fever, over 2 weeks." },
+  weakness: { do: ["Rest adequately", "Protein-rich foods", "Stay hydrated", "Light activity", "Small meals"], dont: ["Avoid overexertion", "No skipping meals", "Avoid dehydration"], meds: [{name:"Multivitamin",dosage:"Once daily"},{name:"Electrolytes",dosage:"As needed"}], warn: "Weakness with fever, weight loss, sudden onset." },
+  insomnia: { do: ["Fixed sleep schedule", "No screens 1 hour before bed", "Dark cool room", "Deep breathing", "Warm bath"], dont: ["Avoid caffeine after 4 PM", "No heavy meals before bed", "No long naps"], meds: [{name:"Melatonin",dosage:"3-5 mg one hour before bed"},{name:"Magnesium glycinate",dosage:"200-400 mg at night"}], warn: "Over 1 month, mood changes, daytime accidents." },
+  stress: { do: ["Deep breathing", "Take breaks", "Talk to someone", "Light exercise", "Listen to music"], dont: ["Avoid caffeine", "No alcohol", "Do not isolate", "Avoid overworking"], meds: [{name:"Magnesium",dosage:"200-400 mg daily"},{name:"Ashwagandha",dosage:"300 mg twice daily"}], warn: "Chest pain, suicidal thoughts, unable to function." },
+  dizziness: { do: ["Sit or lie down", "Move slowly", "Stay hydrated", "Avoid bright lights", "Focus on fixed point"], dont: ["Do not drive", "Avoid sudden head movements", "Do not stand quickly"], meds: [{name:"Meclizine",dosage:"12.5-25 mg every 6 hours"}], warn: "After head injury, chest pain, slurred speech, fainting." },
+  allergy: { do: ["Stay indoors high pollen", "Air purifier", "Wear mask", "Shower after coming home", "Keep windows closed"], dont: ["Avoid opening windows morning", "No smoking", "Do not rub eyes"], meds: [{name:"Cetirizine",dosage:"10 mg at bedtime"},{name:"Loratadine",dosage:"10 mg morning"}], warn: "Difficulty breathing, face swelling, severe rash." },
+  "eye-fatigue": { do: ["Close eyes 5 min hourly", "20-20-20 rule", "Adjust brightness", "Blink frequently", "Artificial tears"], dont: ["Avoid screens before sleep", "No dim light reading", "Do not rub eyes"], meds: [{name:"Artificial tears",dosage:"1-2 drops as needed"}], warn: "Eye pain, vision changes, double vision." },
+  "dry-eyes": { do: ["Artificial tears", "Blink frequently", "Humidifier", "Screen breaks", "Sunglasses"], dont: ["Avoid AC on face", "No rubbing", "Avoid smoke"], meds: [{name:"Artificial tears",dosage:"1-2 drops 4-6 times daily"}], warn: "Severe pain, vision changes, redness." },
+  "itchy-eyes": { do: ["Cold compress", "Anti-allergy drops", "Wash face", "Stay indoors high pollen", "Sunglasses"], dont: ["Do not rub", "Avoid eye makeup", "No contacts"], meds: [{name:"Ketotifen drops",dosage:"1 drop twice daily"},{name:"Cetirizine",dosage:"10 mg daily"}], warn: "Severe pain, vision changes, swelling." },
+  "ear-pain": { do: ["Warm compress", "Rest upright", "Chew gum", "Elevate head", "Ear drops if safe"], dont: ["No cotton swabs", "Avoid water", "Do not blow nose hard"], meds: [{name:"Paracetamol",dosage:"500 mg every 6 hours"},{name:"Ibuprofen",dosage:"200-400 mg every 8 hours"}], warn: "Severe pain, fever over 102°F, fluid from ear." },
+  "ear-wax": { do: ["Ear wax drops", "Rinse warm water", "Tilt head", "Olive oil drops"], dont: ["No cotton swabs", "Avoid inserting", "No ear candles"], meds: [{name:"Carbamide peroxide drops",dosage:"5-10 drops, wait 15 min, rinse"}], warn: "Sudden hearing loss, severe pain, dizziness." },
+  "mouth-ulcer": { do: ["Rinse salt water", "Avoid spicy food", "Soft toothbrush", "Cold milk", "Apply ice"], dont: ["Do not touch ulcer", "Avoid citrus", "No spicy food"], meds: [{name:"Dologel CT",dosage:"Apply 3-4 times daily"},{name:"Benzocaine gel",dosage:"Apply as needed"}], warn: "Ulcers over 1 cm, over 2 weeks, fever." },
+  "tongue-rash": { do: ["Rinse salt water", "Cold fluids", "Avoid hot food", "Soft brush", "Stay hydrated"], dont: ["Avoid spicy food", "No smoking", "Avoid hot drinks"], meds: [{name:"Antifungal gel",dosage:"Apply twice daily"},{name:"Vitamin B complex",dosage:"Once daily"}], warn: "Rash with fever, bleeding, over 2 weeks." },
+  "lip-rash": { do: ["Petroleum jelly", "Drink water", "Lip balm SPF", "Humidifier", "Coconut oil"], dont: ["Do not lick lips", "Avoid picking", "No expired products"], meds: [{name:"Hydrocortisone 1% cream",dosage:"Thin layer twice daily 3-5 days"},{name:"Vitamin E oil",dosage:"Apply at night"}], warn: "Cracks bleed, swelling, spreading rash." },
+  "loss-appetite": { do: ["Small frequent meals", "Bland foods first", "Smoothies", "Regular meal times", "Eat with others"], dont: ["Do not skip meals", "Avoid forcing large portions", "No spicy foods"], meds: [{name:"Multivitamin",dosage:"Once daily"},{name:"Zinc supplement",dosage:"15-30 mg daily"}], warn: "Over 2 weeks, weight loss, fever." },
+  indigestion: { do: ["Small meals", "Eat slowly", "Walk after eating", "Avoid lying down", "Drink water"], dont: ["Avoid spicy food", "No caffeine", "No alcohol"], meds: [{name:"Antacid",dosage:"500-1000 mg as needed"},{name:"Digestive enzymes",dosage:"With meals"}], warn: "Chest pain, black stools, vomiting blood." },
+  burping: { do: ["Eat slowly", "Avoid talking while eating", "Walk after meals", "Small meals", "Sit upright"], dont: ["Avoid carbonated drinks", "No gum", "No straw"], meds: [{name:"Simethicone",dosage:"40-80 mg after meals"}], warn: "Severe pain, vomiting, blood in stool." },
+  "bad-breath": { do: ["Brush twice daily", "Floss daily", "Scrape tongue", "Drink water", "Sugar-free gum"], dont: ["Avoid garlic onion", "No smoking", "Avoid alcohol mouthwash"], meds: [{name:"Chlorhexidine mouthwash",dosage:"Rinse twice daily"},{name:"Zinc lozenges",dosage:"As needed"}], warn: "Persistent despite hygiene, fever, pain." },
+  toothache: { do: ["Rinse salt water", "Cold compress", "Avoid chewing on that side", "Soft foods", "Elevate head"], dont: ["Avoid hot/cold foods", "No sugar", "Do not poke"], meds: [{name:"Ibuprofen",dosage:"200-400 mg every 8 hours"},{name:"Paracetamol",dosage:"500 mg every 6 hours"}], warn: "Fever, swelling, difficulty swallowing, pain over 2 days." },
+  "gum-pain": { do: ["Rinse salt water", "Soft toothbrush", "Cold compress", "Avoid flossing area", "Soft foods"], dont: ["Avoid spicy food", "No smoking", "Do not poke"], meds: [{name:"Ibuprofen",dosage:"200-400 mg every 8 hours"},{name:"Benzocaine gel",dosage:"Apply as needed"}], warn: "Swelling, fever, bleeding, pus." },
+  "skin-itching": { do: ["Cold compress", "Fragrance-free moisturizer", "Lukewarm baths", "Loose cotton", "Keep nails short"], dont: ["Do not scratch", "Avoid hot showers", "No scented products"], meds: [{name:"Hydrocortisone 1% cream",dosage:"Thin layer 2-3 times daily"},{name:"Cetirizine",dosage:"10 mg daily"}], warn: "Rash with fever, swelling, difficulty breathing." },
+  "dry-skin": { do: ["Moisturize daily", "Lukewarm showers", "Humidifier", "Drink water", "Gentle soap"], dont: ["Avoid hot water", "No harsh soaps", "Do not scrub"], meds: [{name:"Petroleum jelly",dosage:"Apply as needed"},{name:"Urea cream",dosage:"Apply twice daily"}], warn: "Cracks that bleed, spreading rash, infection." },
+  "minor-rash": { do: ["Cool compress", "Fragrance-free lotion", "Lukewarm baths", "Loose clothing", "Calamine lotion"], dont: ["Do not scratch", "Avoid hot showers", "No scented products"], meds: [{name:"Hydrocortisone 1% cream",dosage:"Thin layer 2-3 times daily"},{name:"Calamine lotion",dosage:"Apply as needed"}], warn: "Rash with fever, blisters, face swelling." },
+  "insect-bite": { do: ["Wash with soap", "Cold compress", "Avoid scratching", "Calamine lotion", "Keep clean"], dont: ["Do not scratch", "No hot water", "No toothpaste"], meds: [{name:"Hydrocortisone cream",dosage:"Apply thin layer"},{name:"Cetirizine",dosage:"10 mg daily"}], warn: "Difficulty breathing, face swelling, fever." },
+  "minor-burn": { do: ["Cool water 10-15 min", "Aloe vera", "Cover clean cloth", "Keep clean", "Pain reliever"], dont: ["No ice directly", "No butter/oil", "Do not pop blisters"], meds: [{name:"Paracetamol",dosage:"500 mg for pain"},{name:"Aloe vera gel",dosage:"Apply thin layer"}], warn: "Large blister, infection signs, fever, burn on face." },
+  "minor-cut": { do: ["Clean with water", "Apply pressure", "Apply antiseptic", "Cover bandage", "Keep clean"], dont: ["No dirty cloth", "No alcohol on wound", "Do not remove bandage early"], meds: [{name:"Antiseptic cream",dosage:"Apply thin layer"},{name:"Povidone-iodine",dosage:"Apply once daily"}], warn: "Deep cut, cannot stop bleeding, infection signs, fever." },
+  corn: { do: ["Soak warm water", "Use pumice stone gently", "Moisturize", "Comfortable shoes", "Corn pads"], dont: ["Do not cut yourself", "No sharp objects", "Avoid tight shoes"], meds: [{name:"Salicylic acid patch",dosage:"Apply daily"},{name:"Cushion pads",dosage:"Place over corn"}], warn: "Pain, redness, swelling, if diabetic, infection." }
+};
+
+function generateAdvice() {
+  const name = patientInput.value.trim();
+  const travel = travelInput.value.trim();
+  const disease = diseaseSelect.value;
+  
+  if (name === '') {
+    playGentleErrorSound();
+    gentleVibrate();
+    adviceContainer.innerHTML = '<div class="error-message">Please enter your full name. This field is required.</div>';
+    patientInput.focus();
+    return;
+  }
+  
+  if (travel === '') {
+    playGentleErrorSound();
+    gentleVibrate();
+    adviceContainer.innerHTML = '<div class="error-message">Please enter your travel history. This field is required.</div>';
+    travelInput.focus();
+    return;
+  }
+  
+  if (disease === '') {
+    playGentleErrorSound();
+    gentleVibrate();
+    adviceContainer.innerHTML = '<div class="error-message">Please select a disease from the list.</div>';
+    diseaseSelect.focus();
+    return;
+  }
+  
+  playGentleSound();
+  gentleVibrate();
+  
+  const displayName = capitalizeName(name);
+  const data = diseaseData[disease];
+  const diseaseText = diseaseSelect.options[diseaseSelect.selectedIndex]?.text || disease;
+  
+  let travelNote = "";
+  if (travel) {
+    travelNote = `<p style="background:#e2f0ec; padding:0.8rem; border-radius:24px; margin-bottom:1rem;"><strong>Travel history:</strong> ${travel}</p>`;
+  }
+  
+  const html = `
+    <div class="advice-box">
+      <div class="advice-header">Hello <strong>${displayName}</strong> — Your care plan for <strong>${diseaseText}</strong></div>
+      ${travelNote}
+      <div class="advice-grid">
+        <div class="advice-card do"><h4>DO THIS</h4><ul>${renderList(data.do)}</ul></div>
+        <div class="advice-card dont"><h4>DO NOT DO THIS</h4><ul>${renderList(data.dont)}</ul></div>
+        <div class="advice-card medicine"><h4>MEDICINE GUIDE</h4><ul>${renderMeds(data.meds)}</ul></div>
+      </div>
+      <div class="advice-card doctor" style="margin-top:0.5rem;"><h4>WHEN TO SEE A DOCTOR</h4><p>${data.warn}</p></div>
+      <p style="margin-top:1rem; font-size:0.85rem; background:#eaf9f3; border-radius:60px; padding:0.5rem 1rem; text-align:center;">Health Haven: Medicine dosages are for adults. Confirm with pharmacist or doctor.</p>
+    </div>
+  `;
+  adviceContainer.innerHTML = html;
+  adviceContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+getBtn.addEventListener('click', generateAdvice);
+
+window.addEventListener('DOMContentLoaded', () => {
+  adviceContainer.innerHTML = `
+    <div class="advice-box" style="background:#f9fafc; text-align:center;">
+      <div class="advice-header">Health Haven is ready to help you</div>
+      <p>Enter your name, travel history, select a disease, and click "Get Home Care Advice".</p>
+      <p>You will receive: DO THIS | DO NOT DO THIS | MEDICINE with exact dosage | WHEN TO SEE A DOCTOR</p>
+    </div>
+  `;
+});
+</script>
+</body>
+</html>
